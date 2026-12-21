@@ -64,13 +64,13 @@ header .container {
   align-items: center;
 }
 
-.brand{
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.brand-logo{
+.brand-logo {
   width: 40px;
   height: 40px;
   display: block;
@@ -78,13 +78,11 @@ header .container {
   background: transparent !important; /* ✅ nunca cria fundo */
 }
 
-.brand-name{
+.brand-name {
   font-weight: 700;
   font-size: 1.1rem;
   line-height: 1;
 }
-
-
 
 .nav-desktop {
   display: flex;
@@ -154,7 +152,8 @@ header .container {
 
 .hero-image { flex: 1; display: flex; justify-content: flex-end; position: relative; }
 .img-frame {
-  width: 400px; height: 400px;
+  width: min(400px, 100%);
+  aspect-ratio: 1 / 1;
   background: #1e293b;
   border-radius: 60px 20px 60px 20px;
   overflow: hidden;
@@ -164,7 +163,10 @@ header .container {
 }
 
 /* --- Sections General --- */
-section { padding: 80px 0; }
+section {
+  padding: 80px 0;
+  scroll-margin-top: 80px;
+}
 .section-title { text-align: center; margin-bottom: 60px; }
 .section-title h2 { font-size: 2.2rem; margin-bottom: 10px; }
 .section-title .bar { width: 60px; height: 4px; background: var(--primary); margin: 0 auto; border-radius: 2px; }
@@ -310,7 +312,11 @@ section { padding: 80px 0; }
   gap: 20px;
 }
 
-.tags { display: flex; gap: 10px; }
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .tag {
   background: rgba(14, 165, 233, 0.1);
   color: var(--primary);
@@ -320,22 +326,21 @@ section { padding: 80px 0; }
   font-weight: 500;
 }
 
-/* ✅ FIX DEFINITIVO: impede o iframe de “estourar” a altura */
-.embed-container{
+/* ✅ FIX DEFINITIVO: impede o iframe de "estourar" a altura */
+.embed-container {
   position: relative;
   width: 100%;
   height: 0;
-  padding-bottom: 56.25%; /* 16:9 */
+  padding-bottom: 62.25%; /* 16:9 + barra inferior do Power BI */
   background: #000;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-
 /* iframe e img preenchendo o container */
 .embed-container > iframe,
-.embed-container > img{
+.embed-container > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -393,7 +398,7 @@ footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border
   .timeline-dot, .timeline-item.right .timeline-dot { left: 9px; right: auto; }
 }
 
-.project-preview{
+.project-preview {
   background: #000;
   border-radius: 12px;
   overflow: hidden;
@@ -401,14 +406,14 @@ footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border
   border: 1px solid rgba(255,255,255,0.06);
 }
 
-.project-preview img{
+.project-preview img {
   width: 100%;
   height: auto;
   display: block;
 }
 
 /* Footer com 2 botões */
-.project-footer-split{
+.project-footer-split {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
